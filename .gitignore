@@ -1,0 +1,25 @@
+# Python / virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing / caching
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated outputs and large synthetic stress data
+out/
+data/stress/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

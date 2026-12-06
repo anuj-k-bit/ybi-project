@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bondengine"
+version = "0.1.0"
+description = "High-precision deterministic bond pricing and risk engine"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.5.5",
+    "pydantic==2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.28",
+    "QuantLib==1.44",
+]
+app = [
+    "fastapi==0.165.2",
+    "uvicorn==0.55.0",
+    "httpx==0.29.0",
+    "streamlit==1.68.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bondengine", "src/bondengine_api", "src/bondengine_ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv.workspace]
+members = ["."]
